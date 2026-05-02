@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#17324d" />
+    <link rel="icon" href="./assets/images/icon.svg" type="image/svg+xml" />
+    <title>Крюк-курьер</title>
+    <style>
+      html,
+      body,
+      #game-root {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        overflow: hidden;
+        background: #17324d;
+      }
+
+      .startup-fallback {
+        min-height: 100%;
+        display: grid;
+        place-items: center;
+        padding: 32px;
+        box-sizing: border-box;
+        color: #ffffff;
+        font: 700 24px Arial, sans-serif;
+        line-height: 1.35;
+        text-align: center;
+      }
+    </style>
+    <script src="/sdk.js"></script>
+  </head>
+  <body>
+    <noscript>Для запуска игры включите выполнение сценариев в браузере.</noscript>
+    <div id="game-root" aria-label="Крюк-курьер">
+      <div class="startup-fallback">Загрузка игры</div>
+    </div>
+    <script>
+      window.setTimeout(() => {
+        const fallback = document.querySelector('.startup-fallback');
+        if (fallback && !document.querySelector('canvas')) {
+          fallback.textContent = 'Не удалось запустить игру. Обновите страницу или попробуйте позже.';
+        }
+      }, 8000);
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
